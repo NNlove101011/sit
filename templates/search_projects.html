@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Поиск проектов</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-dark text-white">
+<div class="container py-3">
+  <form class="d-flex mb-3" method="get" style="gap:8px">
+    <input type="text"
+      name="q"
+      value="{{ q or search or '' }}"
+      placeholder="Поиск проекта..."
+      class="form-control search-input-cosmo">
+    <select name="cat" class="form-select">
+      <option value="">Все категории</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if cat == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-info" type="submit">Найти</button>
+    {% if cat or q %}
+      <a href="/search/projects" class="btn btn-outline-light ms-2">Сбросить фильтр</a>
+    {% endif %}
+  </form>
+</div>
+</body>
+</html>

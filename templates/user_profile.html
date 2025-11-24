@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <title>Профиль пользователя</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="bg-dark text-white">
+    <div class="container py-4">
+      <h2>Пользователь {{ user.username }}</h2>
+      <div class="mb-2"><strong>UID:</strong> {{ user.id }}</div>
+      <div class="mb-2"><strong>Лайков на работах:</strong> {{ likes }}</div>
+      <div class="mb-2"><strong>Дизлайков на работах:</strong> {{ dislikes }}</div>
+      {% if user.avatar %}
+        <img src="/avatars/{{ user.avatar }}" class="avatar-preview" title="Аватар">
+      {% endif %}
+      {% if user.music %}
+        <audio controls class="profile-music-player" src="/music/{{ user.music }}">
+          Ваш браузер не поддерживает аудио
+        </audio>
+      {% endif %}
+      {% if user.bio %}
+        <div class="mt-2 text-info" style="font-size: 1.04em;">{{ user.bio }}</div>
+      {% endif %}
+      <div class="mb-4"><a href="/" class="btn btn-secondary">На главную</a></div>
+      <h4>Проекты пользователя:</h4>
+      <ul>
+        {% for p in projects %}
+          <li>
+            <strong>{{ p.name }}</strong> (v{{ p.version }}) — {{ p.description or '' }}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
